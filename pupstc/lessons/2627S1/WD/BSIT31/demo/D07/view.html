@@ -33,6 +33,11 @@
       <div class="col">
         <div class="card shadow rounded-5 p-5 text-center">
 
+          <div class="" style="width: 100px">
+            <img src="" class="w-100" id="qr">
+          </div>
+          
+
           <div id="imageContainer" class="mx-auto rounded-circle" style="width: 300px; height: 300px;">
             <img src="" style="width: 100%;" id="image">
           </div>
@@ -57,21 +62,21 @@
     crossorigin="anonymous"></script>
   <script>
     const colors = {
-      fire: '#FDDFDF',
-      grass: '#DEFDE0',
-      electric: '#FCF7DE',
-      water: '#DEF3FD',
-      ground: '#f4e7da',
-      rock: '#d5d5d4',
-      fairy: '#fceaff',
-      poison: '#cbc3e3',
-      bug: '#f8d5a3',
-      dragon: '#97b3e6',
-      psychic: '#eaeda1',
-      flying: '#F5F5F5',
-      fighting: '#E6E0D4',
-      ghost: '#eaeda1',
-      normal: '#F5F5F5'
+      fire: 'FDDFDF',
+      grass: 'DEFDE0',
+      electric: 'FCF7DE',
+      water: 'DEF3FD',
+      ground: 'f4e7da',
+      rock: 'd5d5d4',
+      fairy: 'fceaff',
+      poison: 'cbc3e3',
+      bug: 'f8d5a3',
+      dragon: '97b3e6',
+      psychic: 'eaeda1',
+      flying: 'F5F5F5',
+      fighting: 'E6E0D4',
+      ghost: 'eaeda1',
+      normal: 'F5F5F5',
     };
 
     function capitalizeFirstLetter(str) {
@@ -84,6 +89,7 @@
     var elType = document.getElementById("type");
     var elImageContainer = document.getElementById("imageContainer");
     var elBacklink = document.getElementById("backlink");
+    var elQR = document.getElementById("qr");
   
     const queryString = window.location.search;
     const urlParams = new URLSearchParams(queryString);
@@ -107,8 +113,9 @@
       elName.innerHTML = capitalizeFirstLetter(pokemon.name);
       elImage.src = pokemon.sprites.other.home.front_default;
       elType.innerHTML = type;
-      elImageContainer.style.backgroundColor = colors[type];
-      elType.style.backgroundColor = colors[type];
+      elImageContainer.style.backgroundColor = "#" + colors[type];
+      elType.style.backgroundColor = "#" + colors[type];
+      elQR.src = "https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&margin=50&bgcolor="+colors[type]+"&data=https://cjdeclaro.github.io/academic/pupstc/lessons/2627S1/WD/BSIT31/demo/D07/view.html?id=" + id;
     }
 
     if(id != null){
